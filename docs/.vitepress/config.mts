@@ -50,23 +50,24 @@ function buildSidebar(): DefaultTheme.SidebarItem[] {
 
 function buildNav(): DefaultTheme.NavItem[] {
   const byNumber = new Map(tracks.map((t) => [t.number, t]));
-  const groups = curriculum.navGroups.map((group): DefaultTheme.NavItem => {
-    const groupTracks = group.tracks.map((n) => {
-      const track = byNumber.get(n);
-      if (!track) throw new Error(`navGroups references unknown track ${n}`);
-      return track;
+  const pick = (nums: number[]) =>
+    nums.map((n) => {
+      const t = byNumber.get(n)!;
+      return { text: `${pad2(t.number)} · ${t.title}`, link: `/${t.slug}/` };
     });
-    if (groupTracks.length === 1) {
-      return { text: group.text, link: `/${groupTracks[0].slug}/`, activeMatch: `^/${groupTracks[0].slug}/` };
-    }
-    return {
-      text: group.text,
-      items: groupTracks.map((t) => ({ text: `${pad2(t.number)} · ${t.title}`, link: `/${t.slug}/` })),
-    };
-  });
+
   return [
     { text: 'Home', link: '/' },
-    ...groups,
+    {
+      text: 'Core & Data',
+      items: pick([1, 2, 3, 4, 5, 6, 7]),
+    },
+    {
+      text: 'Distributed & Ops',
+      items: pick([8, 9, 10, 11, 12, 13, 14]),
+    },
+    { text: 'Case Studies', link: '/track-15-case-studies/', activeMatch: '^/track-15-case-studies/' },
+    { text: 'Interview Prep', link: '/track-16-interview-prep/', activeMatch: '^/track-16-interview-prep/' },
     {
       text: 'Interactive Lab',
       items: [

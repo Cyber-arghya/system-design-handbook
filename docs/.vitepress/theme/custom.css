@@ -51,13 +51,33 @@
     padding-left: 0 !important;
   }
 
+  html.sdh-hide-sidebar .VPNavBar.has-sidebar .wrapper {
+    padding: 0 32px !important;
+  }
+
+  html.sdh-hide-sidebar .VPNavBar.has-sidebar .container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    max-width: calc(var(--vp-layout-max-width) - 64px) !important;
+    margin: 0 auto !important;
+  }
+
   html.sdh-hide-sidebar .VPNavBar.has-sidebar .title {
-    padding-left: 32px !important;
+    position: static !important;
     width: auto !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    border-bottom: none !important;
   }
 
   html.sdh-hide-sidebar .VPNavBar.has-sidebar .content {
-    padding-left: 32px !important;
+    padding-left: 24px !important;
+    flex-grow: 1 !important;
+  }
+
+  html.sdh-hide-sidebar .VPNavBar.has-sidebar .content-body {
+    background: transparent !important;
   }
 }
 
