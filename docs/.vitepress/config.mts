@@ -1,8 +1,12 @@
-import { realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type DefaultTheme } from 'vitepress';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 import curriculum from './curriculum.json' with { type: 'json' };
+
+const promqlGrammar = JSON.parse(
+  readFileSync(fileURLToPath(new URL('./promql.tmLanguage.json', import.meta.url)), 'utf8'),
+);
 
 /**
  * All navigation (navbar + sidebar) is derived from curriculum.json, which is generated from
@@ -10,6 +14,7 @@ import curriculum from './curriculum.json' with { type: 'json' };
  */
 
 const REPO_BASE = '/';
+const SITE_URL = 'https://handbook.arghya.bond';
 const SITE_TITLE = 'System Design Handbook';
 const SITE_DESCRIPTION =
   'A production-grade System Design & Backend Engineering Handbook — networking, databases, caching, async systems, distributed systems, DevOps, security, observability, reliability, and real-world case studies.';
@@ -93,20 +98,42 @@ export default withMermaid(
     appearance: 'dark',
     cleanUrls: true,
     lastUpdated: false,
+    sitemap: { hostname: SITE_URL },
     ignoreDeadLinks: ALLOW_PENDING_LINKS ? [(url: string) => isPlannedLink(url)] : false,
     head: [
+      ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
       ['meta', { name: 'theme-color', content: '#5f67ee' }],
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:url', content: SITE_URL }],
       ['meta', { property: 'og:title', content: SITE_TITLE }],
       ['meta', { property: 'og:description', content: SITE_DESCRIPTION }],
+      ['meta', { property: 'og:image', content: `${SITE_URL}/og-cover.png` }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:title', content: SITE_TITLE }],
+      ['meta', { name: 'twitter:description', content: SITE_DESCRIPTION }],
+      ['meta', { name: 'twitter:image', content: `${SITE_URL}/og-cover.png` }],
     ],
     markdown: {
       lineNumbers: false,
+      languages: [promqlGrammar],
     },
     themeConfig: {
       siteTitle: SITE_TITLE,
       nav: buildNav(),
       sidebar: buildSidebar(),
-      search: { provider: 'local' },
+      search: {
+        provider: 'local',
+        options: {
+          detailedView: false,
+          _render(src, env, md) {
+            const html = md.render(src, env);
+            if (env.frontmatter?.search === false) return '';
+            return html.replace(/<pre[\s\S]*?<\/pre>/g, '');
+          },
+        },
+      },
       outline: { level: [2, 3], label: 'On this page' },
       docFooter: { prev: 'Previous module', next: 'Next module' },
       footer: {

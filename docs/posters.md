@@ -5,7 +5,7 @@ description: "Single-page 5-minute pre-interview visual comparison matrices acro
 
 # Pre-Interview Visual Wall Posters
 
-> Interview-er 5 minute age puro handbook revise korar jonno 6-ta master comparison matrix ek page-e. Proyojon hole uporer **Focus Mode** button click kore full-width dekhun!
+> Interview-er 5 minute age puro handbook revise korar jonno 6-ta master comparison matrix ek page-e. Proyojon hole uporer navbar-er **Sidebar / Outline** hide ba **Fullscreen** icon click kore full-width dekhun!
 
 ---
 

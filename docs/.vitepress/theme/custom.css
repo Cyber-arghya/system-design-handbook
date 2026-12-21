@@ -163,8 +163,13 @@ html.sdh-hide-navbar .VPSidebar {
 
 @media (max-width: 959px) {
   .sdh-nav-left,
-  .sdh-nav-right-group {
+  .sdh-desktop-only {
     display: none;
+  }
+
+  .sdh-nav-right-group {
+    margin-left: 4px;
+    padding-left: 6px;
   }
 }
 

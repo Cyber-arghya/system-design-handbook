@@ -44,7 +44,7 @@ const {
     <!-- Right Outline ("On this page") toggle -->
     <button
       type="button"
-      class="sdh-nav-icon-btn"
+      class="sdh-nav-icon-btn sdh-desktop-only"
       :class="{ active: !hideOutline }"
       title="Toggle 'On this page' Outline"
       aria-label="Toggle Right Outline"
@@ -59,7 +59,7 @@ const {
     <!-- Hide Top Navbar toggle -->
     <button
       type="button"
-      class="sdh-nav-icon-btn"
+      class="sdh-nav-icon-btn sdh-desktop-only"
       :class="{ active: hideNavbar }"
       title="Hide Top Navbar (Esc to restore)"
       aria-label="Hide Top Navbar"
@@ -74,7 +74,7 @@ const {
     <!-- Fullscreen toggle (Esc exits) -->
     <button
       type="button"
-      class="sdh-nav-icon-btn"
+      class="sdh-nav-icon-btn sdh-desktop-only"
       :class="{ active: isFullscreen }"
       title="Fullscreen Mode (Esc to exit)"
       aria-label="Toggle Fullscreen"
