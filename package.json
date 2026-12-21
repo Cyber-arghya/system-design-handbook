@@ -1,0 +1,23 @@
+{
+  "name": "system-design-handbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive System Design & Backend Engineering Handbook built with VitePress and Mermaid.",
+  "type": "module",
+  "scripts": {
+    "curriculum": "node scripts/build-curriculum.mjs",
+    "validate": "node scripts/validate-content.mjs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
