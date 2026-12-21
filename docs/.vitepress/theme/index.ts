@@ -3,7 +3,8 @@ import DefaultTheme from 'vitepress/theme';
 import type { Theme } from 'vitepress';
 import './custom.css';
 
-import QuickModeBar from './components/QuickModeBar.vue';
+import NavControlsLeft from './components/NavControlsLeft.vue';
+import NavControlsRight from './components/NavControlsRight.vue';
 import MermaidLightbox from './components/MermaidLightbox.vue';
 import RoadmapTracker from './components/RoadmapTracker.vue';
 import OutageQuiz from './components/OutageQuiz.vue';
@@ -33,7 +34,8 @@ export default {
   extends: DefaultTheme,
   Layout: () =>
     h(DefaultTheme.Layout, null, {
-      'doc-before': () => h(QuickModeBar),
+      'nav-bar-content-before': () => h(NavControlsLeft),
+      'nav-bar-content-after': () => h(NavControlsRight),
       'layout-bottom': () => h(MermaidLightbox),
     }),
   enhanceApp({ app }) {

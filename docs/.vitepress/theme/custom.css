@@ -1,5 +1,44 @@
 /* System Design Handbook — Global UX, Focus Mode, Quick Mode & Interactive Lab Design System */
 
+/* 0. Modern Sleek Scrollbars (Dark & Light) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.22) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.VPSidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.VPSidebar:hover::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.26);
+}
+
 /* 1. Mermaid Diagram Click-to-Fullscreen Affordance */
 .vp-doc .mermaid {
   position: relative;
@@ -39,7 +78,96 @@
   border-color: var(--vp-c-brand-1);
 }
 
-/* 2. Sidebar & "On this page" Outline Hide/Unhide (Desktop) */
+/* 2. Solid Opaque Navbar + Navbar Control Icons + Hide Navbar / Sidebar / Outline */
+.VPNavBar,
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .content-body {
+  background-color: var(--vp-c-bg) !important;
+  backdrop-filter: none !important;
+}
+
+.sdh-nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sdh-nav-icon-btn:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.sdh-nav-icon-btn.active {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-color: rgba(95, 103, 238, 0.35);
+}
+
+.sdh-nav-left {
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.sdh-nav-right-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--vp-c-divider);
+  flex-shrink: 0;
+}
+
+.sdh-restore-nav {
+  position: fixed;
+  top: 10px;
+  right: 16px;
+  z-index: 90;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.sdh-restore-nav:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+html.sdh-hide-navbar .VPNav {
+  display: none !important;
+}
+
+html.sdh-hide-navbar .VPContent {
+  padding-top: 0 !important;
+}
+
+html.sdh-hide-navbar .VPSidebar {
+  top: 0 !important;
+  padding-top: 16px !important;
+}
+
+@media (max-width: 959px) {
+  .sdh-nav-left,
+  .sdh-nav-right-group {
+    display: none;
+  }
+}
+
 @media (min-width: 960px) {
   html.sdh-hide-sidebar .VPSidebar {
     transform: translateX(-100%);
