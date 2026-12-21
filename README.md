@@ -73,14 +73,18 @@ This repository is configured with `base: '/'` in [`docs/.vitepress/config.mts`]
 
 ### Future Update Methods
 
-#### Method 1 (Recommended / Default): Manual Final Deploy via `npm run deploy`
-Use this so small `git push` commits do not waste builds — push freely to GitHub, and deploy only when your final changes are ready:
+#### Method 1 (Recommended / Default): Local Test First → Deploy via `npm run deploy`
+**Mandatory Rule:** Never deploy directly after an edit. Always test locally first, confirm everything looks and works right, and only then run `npm run deploy` so small `git push` commits do not waste builds:
 
 ```bash
-# 1. Validate all 132 modules (optional but recommended)
+# 1. Validate all 132 modules
 npm run validate -- --strict
 
-# 2. Build & deploy directly to https://handbook.arghya.bond
+# 2. Build & preview locally (verify UI, diagrams, and tools on localhost first)
+npm run docs:build
+npm run docs:preview
+
+# 3. Only after local check passes, deploy to https://handbook.arghya.bond
 npm run deploy
 ```
 
