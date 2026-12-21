@@ -265,6 +265,8 @@ Jodi apnar ORM protiti connection e `SET extra_float_digits = 3` ba `SET applica
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<PgPoolCalculator />
+
 ### 4.1 Production `pgbouncer.ini` (Transaction Mode + Prepared Statements)
 
 Nicher config ta ekta **8-vCPU PostgreSQL 16 primary** er shamne 2 ta HA PgBouncer 1.22+ node er protiti te deploy korar jonno production-ready setup. Ekhane transaction pooling, native prepared statement caching, SCRAM-SHA-256 auth, ar strict queue timeouts configure kora ache.

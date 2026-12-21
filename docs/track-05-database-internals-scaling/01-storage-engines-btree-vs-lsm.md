@@ -33,6 +33,8 @@ Storage engine na bujhle apni bujhben na keno UUIDv4 primary key InnoDB ke slow 
 
 ## 2. Architecture & Visual Diagram
 
+<StorageEngineSimulator />
+
 Nicher diagram ta B-Tree storage engine ar LSM-Tree storage engine er read ebong write path pashapashi dekhacche. Protiti write proyojonio durability er jonno age sequential **Write-Ahead Log (WAL)** e jay — tarpor duita engine er rasta alada hoye jay.
 
 ```mermaid

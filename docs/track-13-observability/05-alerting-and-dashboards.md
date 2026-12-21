@@ -220,6 +220,8 @@ Runbook stale hoye jawa khub common problem. Solution: protita incident postmort
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<SloBurnRateCalculator />
+
 ### Example 1: Prometheus Multi-Window, Multi-Burn-Rate SLO Rules
 
 Nicher Prometheus rule file ta `checkout-api` er jonno **99.9% availability SLO** (30-day error budget = 0.1%) implement kore. Prothome recording rules diye error ratios pre-compute kora hoyeche (jate dashboard ar alerts fast thake), tarpor multi-window burn-rate alerting rules define kora hoyeche with mandatory `runbook_url` ar `dashboard_url` annotations.

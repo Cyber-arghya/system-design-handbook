@@ -140,6 +140,8 @@ Protita box er ready-to-speak whiteboard justification:
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<DatabasePickerWizard />
+
 Interview prep ke concrete korar jonno ekhane 3 ta structured artifact dewa holo: ekta TypeScript decision engine jeta requirements input niye component justify kore, ekta JSON whiteboard rubric, ar ekta 5-minute timed drill script.
 
 ### 4.1 TypeScript Component Decision & Sizing Engine

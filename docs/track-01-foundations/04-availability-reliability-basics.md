@@ -206,6 +206,8 @@ Vague reliability goal ke measurable korte Google SRE tin ta layer define korech
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<AvailabilityTailCalculator />
+
 ### 4.1 Composite Availability, MTBF/MTTR & Error Budget Calculator (TypeScript)
 
 Design review te amra pray-i guess kori "3 ta service eksathe 99.9% thakbe." Guess na kore exact math run kora uchit. Nicher TypeScript utility ta series availability, parallel availability (realistic **common-mode failure** factor shoho), MTBF/MTTR calculation, ar 30-day SLO error budget compute kore.

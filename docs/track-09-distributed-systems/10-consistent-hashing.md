@@ -41,6 +41,8 @@ Consistent hashing er intuition ta ekta **ghorir dial (clock face)** er moto. Dh
 
 ## 2. Architecture & Visual Diagram
 
+<ConsistentHashingSimulator />
+
 Consistent hashing er core architecture e key space ar node space ke **eki circular hash space** e map kora hoy — sadharonoto 32-bit (`0` to `2^32 - 1`) ba 64-bit (`0` to `2^64 - 1`) unsigned integer ring. Protita physical server ring e multiple **virtual nodes (vnodes)** hishebe place hoy, jate load evenly distribute hoy.
 
 ```mermaid

@@ -1,0 +1,275 @@
+/* System Design Handbook — Global UX, Focus Mode, Quick Mode & Interactive Lab Design System */
+
+/* 1. Mermaid Diagram Click-to-Fullscreen Affordance */
+.vp-doc .mermaid {
+  position: relative;
+  cursor: zoom-in;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--vp-c-bg-soft);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vp-doc .mermaid:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.vp-doc .mermaid::after {
+  content: '⛶ Click to zoom';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.vp-doc .mermaid:hover::after {
+  opacity: 1;
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* 2. Sidebar & "On this page" Outline Hide/Unhide (Desktop) */
+@media (min-width: 960px) {
+  html.sdh-hide-sidebar .VPSidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.sdh-hide-sidebar .VPContent.has-sidebar {
+    padding-left: 0 !important;
+  }
+
+  html.sdh-hide-sidebar .VPNavBar.has-sidebar .title {
+    padding-left: 32px !important;
+    width: auto !important;
+  }
+
+  html.sdh-hide-sidebar .VPNavBar.has-sidebar .content {
+    padding-left: 32px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  html.sdh-hide-outline .VPDoc .aside {
+    display: none !important;
+  }
+
+  html.sdh-hide-outline .VPDoc:not(.has-aside) .content,
+  html.sdh-hide-outline .VPDoc .content {
+    max-width: 100% !important;
+  }
+
+  html.sdh-hide-sidebar .VPDoc .container,
+  html.sdh-hide-outline .VPDoc .container {
+    max-width: 1180px !important;
+  }
+
+  html.sdh-hide-sidebar .VPDoc .content-container,
+  html.sdh-hide-outline .VPDoc .content-container {
+    max-width: 980px !important;
+  }
+
+  html.sdh-hide-sidebar.sdh-hide-outline .VPDoc .content-container {
+    max-width: 1120px !important;
+  }
+}
+
+/* 3. Quick / 5-Min Interview Mode (highlights Intuition, Diagram, Trade-offs, Cheat Sheet; collapses Deep Dive & Examples) */
+html.sdh-quick-mode .vp-doc h2:nth-of-type(3),
+html.sdh-quick-mode .vp-doc h2:nth-of-type(3) ~ *:not(h2:nth-of-type(5)):not(h2:nth-of-type(5) ~ *) {
+  display: none;
+}
+
+html.sdh-quick-mode .vp-doc h2:nth-of-type(5),
+html.sdh-quick-mode .vp-doc h2:nth-of-type(5) ~ * {
+  display: revert;
+}
+
+/* 4. Shared Interactive Lab (Calculators & Simulators) Design Primitives */
+.sdh-tool {
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.sdh-tool-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.sdh-tool-title {
+  margin: 0 !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.sdh-tool-sub {
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+  margin: 2px 0 0;
+}
+
+.sdh-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.sdh-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.sdh-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.sdh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+}
+
+.sdh-field strong {
+  color: var(--vp-c-text-1);
+}
+
+.sdh-input,
+.sdh-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.9rem;
+}
+
+.sdh-stat {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.sdh-stat-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+}
+
+.sdh-stat-value {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.sdh-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.sdh-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sdh-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.sdh-btn.active {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+.sdh-btn.chaos {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.sdh-btn.chaos:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #ef4444;
+}
+
+.sdh-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+}
+
+.sdh-badge.ok {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.sdh-badge.warn {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.sdh-badge.err {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.sdh-log {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  max-height: 150px;
+  overflow-y: auto;
+  line-height: 1.5;
+}

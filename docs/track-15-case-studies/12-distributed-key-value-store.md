@@ -55,6 +55,8 @@ Amra ekta production-scale cluster er jonno math kori:
 
 ## 2. Architecture & Visual Diagram
 
+<QuorumVisualizer />
+
 Dynamo cluster er kono special master node nei. Prottek node same binary run kore ebong 3-ta core layer niye kaj kore: **Partitioning & Routing**, **Replication & Quorum Coordinator**, ebong **Local Storage + Background Sync** (Gossip, Hinted Handoff, Merkle Tree).
 
 ```mermaid

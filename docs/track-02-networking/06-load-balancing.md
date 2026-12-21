@@ -32,6 +32,8 @@ Real production system e load balancing ekta single box na — eta multi-layered
 
 ## 2. Architecture & Visual Diagram
 
+<LoadBalancerSimulator />
+
 Nicher diagram ta ekta production-grade multi-tier load balancing architecture dekhacche — global routing theke shuru kore regional L4, application-aware L7, ar active/passive health checking porjonto.
 
 ```mermaid

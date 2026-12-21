@@ -64,7 +64,19 @@ function buildNav(): DefaultTheme.NavItem[] {
       items: groupTracks.map((t) => ({ text: `${pad2(t.number)} · ${t.title}`, link: `/${t.slug}/` })),
     };
   });
-  return [{ text: 'Home', link: '/' }, ...groups];
+  return [
+    { text: 'Home', link: '/' },
+    ...groups,
+    {
+      text: 'Interactive Lab',
+      items: [
+        { text: 'Calculators & Simulators', link: '/tools' },
+        { text: 'Skill Roadmap & Progress', link: '/roadmap' },
+        { text: 'Outage Mini-Game', link: '/outage-lab' },
+        { text: 'Pre-Interview Wall Posters', link: '/posters' },
+      ],
+    },
+  ];
 }
 
 /** Canonical OS path for docs/ (fixes Windows lowercase drive-letter mismatch in VitePress resolvePageImports). */

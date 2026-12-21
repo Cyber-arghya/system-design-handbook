@@ -31,6 +31,8 @@ Real-world production e rate limiting shob boro platform er backbone: **Stripe**
 
 ## 2. Architecture & Visual Diagram
 
+<RateLimiterSimulator />
+
 Production e ekta matro jaygay rate limiter bosiye shob problem solve kora jay na. Modern system **defense-in-depth** follow kore: Edge/CDN coarse IP flood atkay, API Gateway centralized per-tenant/per-key quota check kore, ar Application layer expensive business-logic ba cost-weighted limit enforce kore.
 
 ```mermaid

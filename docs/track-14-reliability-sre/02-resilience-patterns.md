@@ -28,6 +28,8 @@ Resilience patterns protita production boundary te dekha jay: API gateways (Envo
 
 ## 2. Architecture & Visual Diagram
 
+<CircuitBreakerSimulator />
+
 Ekta outgoing RPC call jokhon ekta resilient client pipeline diye jay, tokhon protita pattern ekta fixed order e wrap thake. Ordering ta khub crucial — bhul order e wrap korle pattern gulo nijeder moddhei conflict kore.
 
 ```mermaid

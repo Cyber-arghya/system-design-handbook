@@ -246,6 +246,8 @@ Dhorun ekta request process korte base service time `S = 10ms`. Utilization barl
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<AvailabilityTailCalculator />
+
 ### 4.1 Hedged Reads with Strict Cancellation in TypeScript (Node.js 20+)
 
 Tail latency amplification atkanor ekta classic production pattern holo **hedged requests** (idempotent read er jonno). Nicher TypeScript code ta prothom replica te call kore; jodi `HEDGE_DELAY_MS` (e.g., p95 = 30ms) er moddhe response na ashe, second replica te backup request pathay, je age respond kore tar data ney, ar losing request ke `AbortController` diye cancel kore dey.

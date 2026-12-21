@@ -31,6 +31,8 @@ Real-world production e prai protiti serious database system replication er upor
 
 ## 2. Architecture & Visual Diagram
 
+<ReplicationFailoverSimulator />
+
 Production e shobcheye common architecture holo **Single-Leader Replication** (jemon PostgreSQL streaming replication), jekhane ekta Primary shob write accept kore, ekta Synchronous Standby durability ensure kore, multiple Async Replicas read traffic serve kore, ar ekta Consensus-backed Coordinator (jemon Patroni + etcd) health monitor ar automatic failover handle kore.
 
 ```mermaid

@@ -34,6 +34,8 @@ Eta real world e Facebook (Memcached lease architecture), Twitter/X (celebrity h
 
 ## 2. Architecture & Visual Diagram
 
+<CacheStampedeSimulator />
+
 Nicher diagram ta dekhay kivabe ekta production-grade distributed caching layer protiti failure mode er jonno alada defense ring toiri kore, jate kono ekta anomaly kokhono primary database ke overwhelmed korte na pare.
 
 ```mermaid

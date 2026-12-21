@@ -28,6 +28,8 @@ Boro scale er real system — Netflix, Stripe, Amazon, Shopify — prottekdin ha
 
 ## 2. Architecture & Visual Diagram
 
+<DeploymentRolloutSimulator />
+
 Modern production deployment architecture e traffic routing layer, progressive delivery controller, observability metrics, ar feature flag control plane ekshathe kaj kore. Nicher diagram e ekta Automated Canary + Feature Flag release pipeline er complete flow dekhano holo.
 
 ```mermaid

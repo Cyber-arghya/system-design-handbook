@@ -58,6 +58,8 @@ Amra [Back-of-the-Envelope Estimation](/track-01-foundations/05-back-of-the-enve
 
 ## 2. Architecture & Visual Diagram
 
+<NewsFeedFanoutSimulator />
+
 Nicher architecture diagram e pura News Feed system er write path (Post Creation + Async Fan-out) ebong read path (Hybrid Feed Assembly + Ranking + Hydration) dekhano hoyeche.
 
 ```mermaid

@@ -228,6 +228,8 @@ Async processing shob shomoy "better architecture" na. Experienced engineers jan
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<ApiMessagingWizard />
+
 ### 4.1 Async Ingestion API with Bounded Back-Pressure (TypeScript / Node.js 20+)
 
 Nicher TypeScript example e ekta production-style `POST /v1/exports` ingestion handler dekha jacche. Eta synchronous critical validation kore, idempotency check kore, bounded queue high-watermark check kore back-pressure signal (`503 Service Unavailable` + `Retry-After`) dey, ar accepted job er jonno `202 Accepted` return kore.

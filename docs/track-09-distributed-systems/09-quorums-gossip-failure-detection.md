@@ -35,6 +35,8 @@ Real-world production systems jemon **Apache Cassandra**, **ScyllaDB**, **Amazon
 
 ## 2. Architecture & Visual Diagram
 
+<QuorumVisualizer />
+
 Nicher diagram e dekhen kibhabe ekta leaderless cluster e **Coordinator** node client request handle kore: normal path e strict quorum write hoy, node failure er shomoye sloppy quorum + hinted handoff kaj kore, ar background e **Gossip + SWIM + Phi-Accrual** layer sob node er liveness monitor kore.
 
 ```mermaid

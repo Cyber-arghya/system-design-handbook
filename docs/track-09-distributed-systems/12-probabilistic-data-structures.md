@@ -221,6 +221,8 @@ Interview ar production capacity planning e sizing math bhul korle puro data str
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<BloomHllCalculator />
+
 Ekhon amra production-style code ar config dekhbo: prothom e TypeScript e ekta **Count-Min Sketch (with Conservative Update & Distributed Merge)**, tarpor Go te ekta **Bloom Filter (Kirsch-Mitzenmacher Double Hashing)**, ebong sheshe **Redis Stack + PostgreSQL** production commands.
 
 ### Example 1: TypeScript — Count-Min Sketch with Conservative Update & Merge

@@ -36,6 +36,8 @@ Traditional queue holo **restaurant er order spike** — chef slip ta nilei spik
 
 ## 2. Architecture & Visual Diagram
 
+<KafkaRebalanceSimulator />
+
 Kafka cluster e char-ta core actor kaj kore: **Producers** partition key hash kore direct leader broker e write kore, **Brokers** disk e commit log append ar replicate kore, **KRaft Controller Quorum** cluster metadata ar leader election manage kore, ar **Consumer Groups** independent offset track kore data pull kore.
 
 ```mermaid

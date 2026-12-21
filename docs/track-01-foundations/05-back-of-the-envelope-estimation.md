@@ -336,6 +336,8 @@ Full design [Design a Chat System](/track-15-case-studies/03-chat-messaging-syst
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<CapacityCalculator />
+
 ### 4.1 Reusable Capacity Sizing Engine in TypeScript
 
 Design review ba RFC lekhar shomoy manual calculator e bar bar bhul howar chance thake. Nicher strict-typed TypeScript estimator ta DAU, payload, retention, ar hardware ceiling input niye QPS, storage, bandwidth, cache RAM, ar multi-AZ server count automatically calculate kore — ar amader 3 ta worked example run kore output verify kore.

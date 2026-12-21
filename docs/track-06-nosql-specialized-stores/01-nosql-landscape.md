@@ -184,6 +184,8 @@ flowchart LR
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<DatabasePickerWizard />
+
 ### 4.1 Workload-Driven Database Selector (TypeScript)
 
 Design review te gut feeling bad diye concrete NFR threshold evaluate korar ekta typed TypeScript selector. Eta QPS, latency SLO, consistency, relationship depth, ar team size check kore recommendation + over-engineering warning dey.

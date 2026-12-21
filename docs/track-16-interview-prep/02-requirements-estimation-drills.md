@@ -172,6 +172,8 @@ Interviewer ke apnar mental arithmetic er protita step shonaben na. **3-Sentence
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<CapacityCalculator />
+
 Practice korar shomoy nijeder estimation check korar jonno ar mock interview te score korar jonno nicher 3-ta concrete artifact use korte paren.
 
 ### 4.1 TypeScript Estimation & Sanity-Check Calculator

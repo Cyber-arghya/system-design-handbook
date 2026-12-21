@@ -232,6 +232,8 @@ Reliability ar Feature Velocity kono enemies na — tara ek-i coin er dui pash. 
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<SloBurnRateCalculator />
+
 ### 4.1 Prometheus Multi-Window Multi-Burn-Rate SLO Rules
 
 Production e raw metric theke direct alert query chalale Prometheus slow hoye jay. Best practice holo age **recording rules** diye multi-window error ratios pre-compute kora, tarpor **alerting rules** e dual-window burn rate check kora. Niche Checkout API (`99.9%` availability SLO, allowed error ratio `0.001`) er production-ready Prometheus YAML config deya holo:

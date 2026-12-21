@@ -38,6 +38,8 @@ Ekta 5-member committee phone e vote dicche, kintu line majhe majhe kete jay ar 
 
 ## 2. Architecture & Visual Diagram
 
+<RaftElectionSimulator />
+
 Consensus algorithms directly raw database rows sync kore na; tara **Replicated State Machine (RSM)** model follow kore. Protiti node same initial state theke shuru kore exact same sequence of deterministic commands (append-only Write-Ahead Log) apply korle tader final state guaranteed identical hoy.
 
 ```mermaid

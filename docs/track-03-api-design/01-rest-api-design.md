@@ -278,6 +278,8 @@ sequenceDiagram
 
 ## 4. Practical Examples (Code / SQL / Config)
 
+<ApiMessagingWizard />
+
 ### 4.1 PostgreSQL 16 Schema: Keyset Pagination Index & Async Operations Table
 
 Nicher SQL schema ta dui ta critical backend foundation set kore: (1) `orders` table e ekta composite B-Tree index jate cursor pagination `O(log N)` e chole, ar (2) `202 Accepted` long-running job track korar jonno `operations` table.
