@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "system-design-handbook",
+  "compatibility_date": "2026-12-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "docs\\.vitepress\\dist"
+  },
+  "routes": [
+    {
+      "pattern": "handbook.arghya.bond",
+      "custom_domain": true
+    }
+  ]
+}

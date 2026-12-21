@@ -9,7 +9,9 @@
     "validate": "node scripts/validate-content.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "deploy": "npm run docs:build && wrangler deploy",
+    "preview": "npm run docs:build && wrangler dev"
   },
   "engines": {
     "node": ">=20"
@@ -18,6 +20,7 @@
     "jsdom": "^31.3.0",
     "mermaid": "^11.17.2",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-mermaid": "^2.0.17"
+    "vitepress-plugin-mermaid": "^2.0.17",
+    "wrangler": "^4.176.0"
   }
 }
