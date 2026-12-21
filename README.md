@@ -67,15 +67,26 @@ This idempotently regenerates `docs/.vitepress/curriculum.json`, `docs/index.md`
 
 ---
 
-## Cloudflare Pages Deployment (`handbook.arghya.bond`)
+## Cloudflare Deployment (`handbook.arghya.bond`)
 
-This repository is configured with `base: '/'` in [`docs/.vitepress/config.mts`](./docs/.vitepress/config.mts) for **Cloudflare Pages** on a custom domain (`https://handbook.arghya.bond`).
+This repository is configured with `base: '/'` in [`docs/.vitepress/config.mts`](./docs/.vitepress/config.mts) and [`wrangler.jsonc`](./wrangler.jsonc) for **Cloudflare Workers Static Assets** on `https://handbook.arghya.bond`.
 
-1. In Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**.
+### Future Update Methods
+
+#### Method 1 (Recommended / Default): Manual Final Deploy via `npm run deploy`
+Use this so small `git push` commits do not waste builds — push freely to GitHub, and deploy only when your final changes are ready:
+
+```bash
+# 1. Validate all 132 modules (optional but recommended)
+npm run validate -- --strict
+
+# 2. Build & deploy directly to https://handbook.arghya.bond
+npm run deploy
+```
+
+#### Method 2 (Optional): Auto-Deploy on `git push`
+If you ever want automatic builds on every push to `main`:
+1. In Cloudflare Dashboard, go to **Compute (Workers & Pages)** → **`system-design-handbook`** → **Settings → Build → Connect Git**.
 2. Select `Cyber-arghya/system-design-handbook` (`main` branch).
-3. Use these build settings:
-   - **Build command:** `npm run validate -- --strict && npm run docs:build`
-   - **Build output directory:** `docs/.vitepress/dist`
-   - **Environment variable:** `NODE_VERSION` = `22`
-4. Under **Custom domains**, add `handbook.arghya.bond`.
-5. Every push to `main` automatically validates, builds, and deploys to `https://handbook.arghya.bond`.
+3. Set **Build command:** `npm run validate -- --strict && npm run docs:build` and **Build output directory:** `docs/.vitepress/dist`.
+4. To skip a build on a specific commit, include `[skip ci]` in the commit message.
