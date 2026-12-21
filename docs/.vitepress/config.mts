@@ -9,7 +9,7 @@ import curriculum from './curriculum.json' with { type: 'json' };
  * CURRICULUM_PLAN.md by `npm run curriculum`. Never hand-edit track/module lists here.
  */
 
-const REPO_BASE = '/system-design-handbook/';
+const REPO_BASE = '/';
 const SITE_TITLE = 'System Design Handbook';
 const SITE_DESCRIPTION =
   'A production-grade System Design & Backend Engineering Handbook — networking, databases, caching, async systems, distributed systems, DevOps, security, observability, reliability, and real-world case studies.';

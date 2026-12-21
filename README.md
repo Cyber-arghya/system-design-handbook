@@ -67,11 +67,15 @@ This idempotently regenerates `docs/.vitepress/curriculum.json`, `docs/index.md`
 
 ---
 
-## GitHub Pages Deployment
+## Cloudflare Pages Deployment (`handbook.arghya.bond`)
 
-The repository includes [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) configured for VitePress `base: '/system-design-handbook/'`.
+This repository is configured with `base: '/'` in [`docs/.vitepress/config.mts`](./docs/.vitepress/config.mts) for **Cloudflare Pages** on a custom domain (`https://handbook.arghya.bond`).
 
-1. Push this repository to GitHub on the `main` branch (named `system-design-handbook`, or update `REPO_BASE` in `docs/.vitepress/config.mts` if using a different repo name).
-2. In your GitHub repository, go to **Settings → Pages**.
-3. Set **Source** to **GitHub Actions**.
-4. Every push to `main` will automatically validate all 132 modules, build the VitePress site, and deploy to `https://<username>.github.io/system-design-handbook/`.
+1. In Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select `Cyber-arghya/system-design-handbook` (`main` branch).
+3. Use these build settings:
+   - **Build command:** `npm run validate -- --strict && npm run docs:build`
+   - **Build output directory:** `docs/.vitepress/dist`
+   - **Environment variable:** `NODE_VERSION` = `22`
+4. Under **Custom domains**, add `handbook.arghya.bond`.
+5. Every push to `main` automatically validates, builds, and deploys to `https://handbook.arghya.bond`.
